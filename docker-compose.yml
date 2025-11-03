@@ -1,0 +1,63 @@
+services:
+  
+  prestashop:
+    container_name: prestashop
+    build:
+      context: ./prestashop
+      dockerfile: Dockerfile
+      no_cache: false
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - 8080:80
+    volumes:
+      - ./prestashop/app:/app
+    environment:
+      - PS_INSTALL_AUTO=0
+      - DB_SERVER=mysql
+      - DB_NAME=prestashop
+      - DB_USER=${DATABASE_USERNAME}
+      - DB_PASSWD=${DATABASE_PASSWORD}
+    networks:
+      - network
+
+  adminer:
+    container_name: adminer
+    build:
+      context: ./adminer
+      dockerfile: Dockerfile
+      no_cache: false
+    restart: always
+    ports:
+     - ${ADMIN_PORT}:${ADMIN_PORT}
+    env_file:
+     - .env
+    networks:
+      - network
+    # profiles:
+    #   - donotstart
+
+  mysql:
+    container_name: mysql
+    restart: always
+    build:
+      context: ./mysql
+      dockerfile: Dockerfile
+      no_cache: false
+    ports:
+      - 3306:3306
+    volumes:
+      - ./mysql/src:/app/src
+      - ./mysql/database:/var/lib/mysql
+      - ./mysql/data:/app/data
+    env_file:
+     - .env
+    networks:
+      - network
+    # profiles:
+    #   - donotstart
+
+networks:
+  network:
+    driver: bridge
