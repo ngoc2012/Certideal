@@ -1,1 +1,18 @@
-/app
+# Ignore everything under prestashop/app
+app/*
+
+# Keep the prestashop directory itself
+!app/prestashop/
+
+# Ignore all files and directories inside prestashop/
+app/prestashop/*
+
+# Keep the modules directory
+!app/prestashop/modules/
+
+# Ignore all modules inside modules/
+app/prestashop/modules/*
+
+# Except the 'weather' module
+!app/prestashop/modules/weather/
+!app/prestashop/modules/weather/**

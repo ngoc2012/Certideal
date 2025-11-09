@@ -1,0 +1,3 @@
+[submodule "prestashop/app/prestashop/modules/weather"]
+	path = prestashop/app/prestashop/modules/weather
+	url = git@github.com:ngoc2012/Prestashop_extension.git
